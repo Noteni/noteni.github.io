@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://noteni.github.io/">
+<meta name="description" content="Noteni is a quick way to write, pin and find sticky notes on your Mac.">
+<title>Noteni — Sticky notes for Mac</title>
+<link rel="icon" href="/favicon.ico?v=17" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=17">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/noteni.svg?v=17">
+<link rel="stylesheet" href="noteni.css?v=18">
+<script src="noteni.js?v=18" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><g transform="rotate(30 12 12)"><path class="pinfill" d="M7 3.5q0-1 1-1h8q1 0 1 1V5l-1 1v4l2.7 2.8Q20 15 17.5 15h-11Q4 15 5.3 12.8L8 10V6L7 5Z"/><path d="M12 15v7"/></g></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><rect x="8" y="7" width="13" height="15" rx="2.5"/><path d="M8 17H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v3"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5" stroke-width="2.1"/></symbol>
+<symbol id="photo" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><circle cx="7.5" cy="9" r="1.5" fill="currentColor" stroke="none"/><path d="m2 17 5-4 3 2 6-6 6 6v3l-2 2H4l-2-2Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="dots" viewBox="0 0 24 24"><path d="M4.5 12h.1m7.4 0h.1m7.4 0h.1" stroke-width="3.4"/></symbol>
+<symbol id="delete" viewBox="0 0 24 24"><path d="M3 6h18m-16 0 1 14q0 1 2 1h8q2 0 2-1l1-14M9 6V3h6v3m-5 4v7m4-7v7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.4" stroke-width="1.65"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z" fill="currentColor" stroke-width="1.1"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<header class="wrap">
+ <a href="#top" class="brand"><img src="noteni.svg" alt="">Noteni</a>
+ <nav aria-label="Main"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#support">Support</a><a href="/privacy/">Privacy</a></nav>
+</header>
+<main>
+<section class="hero wrap" id="top">
+ <div class="pitch">
+  <div class="launch">Coming soon to the Mac App Store</div>
+  <h1>Some things<br>just need a<br>sticky note.</h1>
+  <p>Pin a thought, paste a screenshot or find a list without leaving your Mac desktop.</p>
+  <div class="actions"><button class="pill trial">Try the demo</button><button id="watch"><svg><use href="#play"/></svg>Watch film</button></div>
+ </div>
+ <div id="stage">
+  <div id="paperback"></div>
+  <article id="note" aria-label="Interactive sticky note" class="first">
+   <div class="chrome">
+    <i></i><i></i><i></i>
+    <button id="all" title="All notes" class="tool"><svg><use href="#stack"/></svg></button>
+    <button id="tack" title="Keep on screen" class="tool" aria-pressed="false"><svg><use href="#pin"/></svg></button>
+    <button id="more" title="Note colors and options" class="tool"><svg><use href="#dots"/></svg></button>
+    <button id="add" title="New note" class="tool"><svg><use href="#plus"/></svg></button>
+   </div>
+   <input id="title" spellcheck="false" placeholder="Untitled" aria-label="Note title" maxlength="92" autocomplete="off">
+   <div id="body" contenteditable="true" role="textbox" aria-label="Note text" aria-multiline="true" spellcheck="false"></div>
+   <div id="zone"></div>
+   <div id="bar" role="group" aria-label="Formatting">
+    <button id="size" title="Text size">Aa</button><button id="color" title="Text color or highlight"><span>A</span></button>
+    <button id="bold" title="Bold"><b>B</b></button><button id="bullets" title="Bulleted list"><svg><use href="#list"/></svg></button>
+    <button id="markCode" title="Mark as Code" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14.5 4l-5 16"/></svg></button>
+    <button id="upload" title="Insert image"><svg><use href="#photo"/></svg></button>
+   </div>
+   <div class="pop" id="panel" hidden></div>
+   <input id="file" hidden type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+   <output id="toast" aria-live="polite"></output>
+  </article>
+  <svg class="cursor" viewBox="0 0 30 44" aria-hidden="true"><path d="M3 3 26 26H15l6 13-6 2-5-13-7 8Z" fill="#171719" stroke="white" stroke-width="2.4"/></svg>
+  <button id="restore" hidden>Bring note back</button>
+ </div>
+</section>
+<section id="features">
+ <div class="wrap feat">
+  <div>
+   <h2>A day with Noteni.</h2>
+   <div class="switcher">
+    <button aria-expanded="true"><time>9:08 AM</time>Keep the time in sight<span>Tickets go on sale at noon. Pin the poster with a note to log in ten minutes early.</span></button>
+    <button aria-expanded="false"><time>11:49 AM</time>Save a screenshot<span>When someone shares their screen, paste a screenshot into Noteni and jot down what needs fixing.</span></button>
+    <button aria-expanded="false"><time>5:46 PM</time>Find your list<span>Ready to head home? Search all your notes for “milk” to bring back the rest of your errands.</span></button>
+   </div>
+  </div>
+  <div class="visual" aria-hidden="true">
+   <div class="scene"><div class="mini"><svg><use href="#pin"/></svg><b>Concert tickets</b><img alt="" src="concert.jpg">Log in at <mark>11:50</mark></div></div>
+   <div class="scene" hidden><div class="mini"><svg><use href="#pin"/></svg><b>Checkout bug</b><img alt="" src="checkout.jpg">Button covers the price<br>Move it below the total</div></div>
+   <div class="scene" hidden><div class="mini"><svg><use href="#pin"/></svg><b>After work</b>Pick up my package<br>Return the library book<br>Buy <mark>milk</mark></div></div>
+  </div>
+ </div>
+</section>
+<section class="wrap pricing" id="pricing" aria-labelledby="price-title">
+ <div class="price-intro">
+  <h2>Trial and<br>pricing</h2>
+  <p>Write and search offline.<br>Your notes stay on your Mac.</p>
+ </div>
+ <div class="price-details">
+  <div class="product">
+   <img src="noteni.svg" width="88" height="88" alt="">
+   <div>
+    <h2 id="price-title">Noteni for Mac</h2>
+    <p class="terms"><strong>US$8</strong><span aria-hidden="true">·</span>One-time purchase</p>
+   </div>
+  </div>
+  <p class="coming">Coming soon to the Mac App Store</p>
+  <p class="trial-terms">30-day free trial. No subscription or automatic charge.</p>
+  <small>Prices vary by region.</small>
+  <small>Requires Apple silicon and macOS 13 or later.</small>
+ </div>
+</section>
+<section id="support" aria-labelledby="support-heading" tabindex="-1">
+ <div class="wrap help-grid">
+  <div id="contact">
+   <h2 id="support-heading">Noteni support</h2>
+   <p>Need help with the app or have a privacy question?</p>
+   <a class="email" href="mailto:noteni.support@gmail.com?subject=Noteni%20support">noteni.support@gmail.com</a>
+   <p class="fine">For a bug report, include your macOS and Noteni versions and the steps that led to the problem. Leave out notes, backups, Apple Account details and receipts.</p>
+   <a class="policy" href="/privacy/">Privacy policy</a>
+  </div>
+  <section class="faq" aria-label="Common questions">
+<details><summary>Where are my notes?</summary>
+<p>Noteni saves notes on this Mac. In the <b>Notes</b> menu, choose <b>Search All Notes…</b> or press <b>⇧⌘F</b>. Use <b>⌘F</b> to search within the current note. <b>All · 3/5</b> means three of five notes match. <b>This · 3</b> means three matches in the current note. Restoring a purchase restores access to features. It cannot bring back a missing note.</p></details>
+<details><summary>How do I copy pictures to another app?</summary>
+<p>Click a picture in a note. If you see a blue outline, hold <b>⌘</b> and click more pictures to add or remove them. Right-click a selected picture to check the count. For example, <b>Copy 3 Images</b> copies three separate pictures.</p>
+<p>Press <b>⌘V</b> in the other app. Keep Noteni open until the paste is complete. Some apps accept only one picture at a time. You can check the selection by pasting into a blank, editable note.</p>
+<p>To include a caption, select the picture and text together, then choose <b>Copy</b> or press <b>⌘C</b>. Paste into a rich text editor that supports images. If a chat box accepts only the text, select and paste the pictures separately.</p></details>
+<details><summary>How do I move notes to another Mac?</summary>
+<p>From the <b>Backups</b> menu, choose <b>Save Backup As…</b> and keep the exported JSON file in a secure location. On the other Mac, with editing unlocked, choose <b>Import Backup as Copies…</b> from <b>Backups</b> and select the file. Importing makes new copies. Check them before removing any originals.</p></details>
+<details><summary>What happens when my trial ends?</summary>
+<p>The free trial lasts 30 days. It does not renew or charge you automatically. You can still read, search, copy and export saved notes with <b>Save Backup As…</b>. A one-time purchase unlocks creating, editing, deleting and importing notes, pinning the window, <b>Back Up Now</b> and restoring from a backup.</p>
+<p>Choose <b>Purchases…</b> from the <b>Noteni</b> menu to see your local price. If the price is missing, check your connection and choose <b>Retry</b>.</p></details>
+<details><summary>How do I restore a purchase?</summary>
+<p>Sign in to the Mac App Store using the Apple Account that made the purchase. Open <b>Purchases…</b> from the <b>Noteni</b> menu and choose <b>Restore Purchases</b>. You can return to your notes while Apple checks. If the request times out, let the previous request finish, check your connection and try again. You do not need to buy again to restore access.</p>
+<p>For eligible purchases, you can <a href="https://support.apple.com/en-us/118223">request a refund from Apple</a>.</p></details>
+<details><summary>Can I recover a deleted note?</summary><p>Deletion is designed to remove the note from local history too. Check for an export or a separate Mac backup from before you deleted it. The developer does not have a copy of your notebook.</p></details>
+</section>
+ </div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="noteni.svg" alt="">Noteni</a><small>© <span id="year"></span> Noteni</small><nav aria-label="Footer"><a href="#support">Support</a><a href="/privacy/">Privacy</a></nav></footer>
+<template id="movie">
+ <h2 hidden id="heading">Noteni product film</h2>
+ <div class="player" role="group" aria-label="Noteni product film, 28 seconds">
+  <video poster="daily.jpg?v=17" playsinline preload="auto" aria-label="A day with Noteni">
+   <source src="noteni-film.mp4?v=17" type="video/mp4"><source src="noteni-film.webm?v=17" type="video/webm">
+  </video>
+  <div class="transport" role="group" aria-label="Playback controls">
+   <button data-action="play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor">
+    <path class="play-shape" d="M6 4v16l13-8z" fill="currentColor"/>
+    <path class="pause-shape" d="M8 5v14M16 5v14" stroke-width="4"/>
+   </svg></button>
+   <span class="clock">0:00</span>
+   <input class="seek" type="range" aria-label="Seek" min="0" max="28" step="0.1" value="0">
+   <span class="duration">0:28</span>
+   <div class="audio">
+    <button data-action="sound" aria-label="Mute"><svg viewBox="0 0 24 24">
+     <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+     <path class="waves" d="M15.5 9a4.8 4.8 0 0 1 0 6m2.8-9a9 9 0 0 1 0 12"/>
+     <path class="silence" d="m16 10 5 5m0-5-5 5"/>
+    </svg></button>
+    <div class="volume"><input type="range" aria-label="Volume" value="1" min="0" max="1" step=".05"></div>
+   </div>
+   <button data-action="expand" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+  </div>
+ </div>
+</template>
+<dialog id="modal" aria-labelledby="heading">
+ <button class="dismiss" title="Close" aria-label="Close"><svg><use href="#close"/></svg></button>
+ <div id="content"></div>
+</dialog>
+</body></html>
